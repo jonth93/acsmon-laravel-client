@@ -1,0 +1,68 @@
+{
+    "name": "acsmon/laravel-client",
+    "description": "Laravel package for the ACS Monitor REST API \u00e2\u20ac\u201d facade, config, service provider, and queueable jobs.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "acs-monitor",
+        "acsmon",
+        "monitoring",
+        "snmp",
+        "laravel",
+        "api-client"
+    ],
+    "homepage": "https://acsmon.com/",
+    "support": {
+        "issues": "https://github.com/jonth93/acsmon-laravel-client/issues",
+        "source": "https://github.com/jonth93/acsmon-laravel-client"
+    },
+    "authors": [
+        {
+            "name": "Anglia Computer Solutions Ltd.",
+            "homepage": "https://angliacomputersolutions.business/"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "guzzlehttp/guzzle": "^7.0",
+        "illuminate/contracts": "^10.0|^11.0|^12.0",
+        "illuminate/support": "^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0",
+        "pestphp/pest": "^2.0|^3.0",
+        "pestphp/pest-plugin-laravel": "^2.0|^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AcsMon\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AcsMon\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test:coverage": "vendor/bin/pest --coverage"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AcsMon\\Laravel\\AcsMonitorServiceProvider"
+            ],
+            "aliases": {
+                "AcsMonitor": "AcsMon\\Laravel\\Facades\\AcsMonitor"
+            }
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
